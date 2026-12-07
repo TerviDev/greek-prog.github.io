@@ -1,196 +1,76 @@
-<!DOCTYPE html>
+<!doctype html>
+<!--
+  Music Quiz share link → opens the app.
+  Upload this file to the GitHub Pages repo (tervidev/greek-prog.github.io)
+  as  quiz/index.html  so it is served at:
+    https://tervidev.github.io/greek-prog.github.io/quiz/?quiz=ABC123
+-->
 <html lang="el">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Μάντεψε το Τραγούδι | Greek Music Trivia</title>
-    <style>
-        :root {
-            --bg-color: #050610;
-            --primary-purple: #7C3AED;
-            --accent-gold: #FCD34D;
-        }
-        
-        body {
-            background-color: var(--bg-color);
-            color: white;
-            font-family: -apple-system, system-ui, sans-serif;
-            margin: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 100vh;
-            overflow: hidden; /* Prevents accidental scrollbars */
-        }
-
-        #bg-video {
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            min-width: 100%;
-            min-height: 100%;
-            width: auto;
-            height: auto;
-            z-index: -2;
-            transform: translate(-50%, -50%); /* Centers video perfectly on PC */
-            filter: blur(8px) brightness(0.4);
-            object-fit: cover;
-        }
-
-        .overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(circle, rgba(124,58,237,0.1) 0%, rgba(5,6,16,0.8) 100%);
-            z-index: -1;
-        }
-
-        /* Language Switcher */
-        .lang-switcher {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 12px;
-            z-index: 100;
-        }
-
-        .flag-btn {
-            width: 35px;
-            height: 24px;
-            cursor: pointer;
-            border-radius: 4px;
-            border: 1px solid rgba(255,255,255,0.2);
-            transition: 0.2s;
-            object-fit: cover;
-        }
-        .flag-btn:hover { transform: scale(1.1); border-color: white; }
-
-        /* Main Card Container */
-        .container {
-            text-align: center;
-            padding: 40px 20px;
-            background: rgba(255, 255, 255, 0.05);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border-radius: 40px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            width: 90%;
-            max-width: 450px;
-            transition: all 0.3s ease;
-            z-index: 10;
-        }
-
-        @media (min-width: 1024px) {
-            .container {
-                max-width: 650px;
-                padding: 60px 40px;
-            }
-            .logo { width: 140px !important; height: 140px !important; }
-            h1 { font-size: 2.8rem !important; }
-            p { font-size: 1.4rem !important; }
-            .apple-img { height: 55px !important; }
-            .google-img { height: 82px !important; }
-            .social-icon { width: 45px !important; height: 45px !important; }
-        }
-
-        .logo { width: 100px; height: 100px; border-radius: 25px; margin-bottom: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        h1 { font-size: 1.8rem; font-weight: 900; margin: 10px 0; }
-        p { color: rgba(255,255,255,0.7); margin-bottom: 25px; font-size: 1rem; }
-
-        .badge-container { display: flex; flex-direction: column; align-items: center; gap: 0; }
-        .apple-img { height: 44px; width: auto; margin-bottom: 5px; }
-        .google-img { height: 66px; width: auto; margin-top: -8px; }
-
-        .social-section { margin-top: 30px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); }
-        .social-title { font-size: 0.8rem; font-weight: 800; color: var(--accent-gold); letter-spacing: 1px; margin-bottom: 15px; text-transform: uppercase; }
-        .social-grid { display: flex; justify-content: center; gap: 20px; }
-        .social-icon { width: 32px; height: 32px; opacity: 0.8; transition: 0.2s; }
-        .social-icon:hover { opacity: 1; transform: translateY(-3px); }
-
-        .footer-links { margin-top: 25px; }
-        .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.75rem; text-decoration: none; margin: 0 10px; }
-        .footer-links a:hover { color: white; text-decoration: underline; }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Μουσικό Κουίζ · Music Quiz</title>
+  <meta property="og:title" content="🎵 Μουσικό Κουίζ — Μάντεψε το Τραγούδι">
+  <meta property="og:description" content="Σε προκάλεσαν σε ένα κουίζ ελληνικής μουσικής! / You've been challenged to a Greek music quiz!">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 30% 20%, #3b1d6e 0%, #0a0b1a 60%); color: #fff; padding: 24px 16px;
+    }
+    .card { width: 100%; max-width: 420px; text-align: center; }
+    .emoji { font-size: 56px; }
+    h1 { font-size: 24px; margin: 12px 0 6px; }
+    p { color: #b8bfd6; margin: 0 0 18px; line-height: 1.45; }
+    .code { font-size: 42px; font-weight: 900; letter-spacing: 8px; color: #fcd34d; margin: 6px 0 22px; }
+    a.btn, button.btn {
+      display: block; width: 100%; padding: 16px; margin-bottom: 12px; border-radius: 16px; border: 0;
+      font-size: 16px; font-weight: 800; text-decoration: none; color: #fff; cursor: pointer;
+    }
+    .primary { background: #22c55e; }
+    .secondary { background: rgba(255,255,255,0.1); }
+    .small { font-size: 13px; color: #7c84a0; margin-top: 10px; }
+  </style>
 </head>
 <body>
+  <div class="card">
+    <div class="emoji">🎵</div>
+    <h1>Μουσικό Κουίζ · Music Quiz</h1>
+    <p>Σε προκάλεσαν σε ένα κουίζ ελληνικής μουσικής!<br>You've been challenged to a Greek music quiz!</p>
+    <div class="code" id="code">——————</div>
+    <a class="btn primary" id="open" href="#">Άνοιγμα στην εφαρμογή · Open in app</a>
+    <a class="btn secondary" id="store" href="#">Κατέβασε το παιχνίδι · Get the game</a>
+    <div class="small">Αν δεν ανοίξει, άνοιξε την εφαρμογή → Extra Παιχνίδια → Μουσικό Κουίζ και γράψε τον κωδικό.<br>
+      If it doesn't open, go to Extra Games → Music Quiz and enter the code.</div>
+  </div>
+  <script>
+    (function () {
+      var PKG = 'com.guessthegreek.music';
+      var PLAY = 'https://play.google.com/store/apps/details?id=' + PKG;
+      var APPSTORE = 'https://apps.apple.com/app/id6789579826';
+      var params = new URLSearchParams(location.search);
+      var code = (params.get('quiz') || params.get('c') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      var ua = navigator.userAgent || '';
+      var isAndroid = /android/i.test(ua);
+      var isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-    <video autoplay muted loop playsinline id="bg-video">
-        <source src="music.mp4" type="video/mp4">
-    </video>
-    <div class="overlay"></div>
+      var scheme = 'guessthegreek://quiz/' + code;
+      // Android: intent URL opens the app, or the Play Store if it's not installed.
+      var openUrl = isAndroid
+        ? 'intent://quiz/' + code + '#Intent;scheme=guessthegreek;package=' + PKG + ';S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';end'
+        : scheme;
 
-    <div class="lang-switcher">
-        <img src="https://flagcdn.com/w80/gr.png" class="flag-btn" onclick="setLang('el')" alt="Greek">
-        <img src="https://flagcdn.com/w80/gb.png" class="flag-btn" onclick="setLang('en')" alt="English">
-    </div>
+      document.getElementById('code').textContent = code || '——————';
+      document.getElementById('open').href = openUrl;
+      document.getElementById('store').href = isIOS ? APPSTORE : PLAY;
 
-    <div class="container">
-        <img src="logo.png" alt="Logo" class="logo">
-        <h1 id="main-title">Μάντεψε το Τραγούδι</h1>
-        <p id="main-desc">Το #1 real-time παιχνίδι ελληνικής μουσικής για την παρέα σου!</p>
-
-        <div class="badge-container">
-            <a href="https://apps.apple.com/app/id6789579826">
-                <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/el-gr?size=250x83" class="apple-img" alt="App Store">
-            </a>
-            <a href="https://play.google.com/store/apps/details?id=com.guessthegreek.music">
-                <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" class="google-img" alt="Play Store">
-            </a>
-        </div>
-
-        <div class="social-section">
-            <div id="follow-title" class="social-title">Ακολούθησε μας</div>
-            <div class="social-grid">
-                 <a href="https://www.tiktok.com/@its.steter?is_from_webapp=1&sender_device=pc"><img src="https://cdn-icons-png.flaticon.com/512/3046/3046121.png" class="social-icon" alt="TikTok"></a>
-                <a href="https://www.instagram.com/guess_the_greek_song/"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" class="social-icon" alt="Instagram"></a>
-                <a href="https://discord.gg/QKtdYZXYh2"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968756.png" class="social-icon" alt="Discord"></a>
-                <a href="https://www.facebook.com/profile.php?id=61589831472531"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="social-icon" alt="Facebook"></a>
-            </div>
-        </div>
-
-        <div class="footer-links">
-            <a href="https://docs.google.com/document/d/1YsZ_tyHPHAW0VttfDoBRyYv1ATzJIHmHI-s8dU_P484/edit?usp=sharing" target="_blank" id="privacy-link">Πολιτική Απορρήτου</a>
-            <a href="mailto:GuessTheSong.help@gmail.com?subject=Greek%20Music%20Trivia%20Support" id="contact-link">Επικοινωνία</a>
-        </div>
-    </div>
-
-    <script>
-        const translations = {
-            el: {
-                title: "Μάντεψε το Τραγούδι",
-                desc: "Το #1 real-time παιχνίδι ελληνικής μουσικής για την παρέα σου!",
-                follow: "Ακολούθησε μας",
-                contact: "Επικοινωνία",
-                privacy: "Πολιτική Απορρήτου"
-            },
-            en: {
-                title: "Guess the Greek Song",
-                desc: "The #1 real-time Greek music trivia game for you and you friends!",
-                follow: "Follow Us",
-                contact: "Contact",
-                privacy: "Privacy Policy"
-            }
-        };
-
-        function setLang(lang) {
-            document.getElementById('main-title').innerText = translations[lang].title;
-            document.getElementById('main-desc').innerText = translations[lang].desc;
-            document.getElementById('follow-title').innerText = translations[lang].follow;
-            document.getElementById('contact-link').innerText = translations[lang].contact;
-            document.getElementById('privacy-link').innerText = translations[lang].privacy;
-            document.documentElement.lang = lang;
-        }
-
-        window.addEventListener('load', () => {
-            const video = document.getElementById('bg-video');
-            video.play().catch(() => {
-                console.log("Autoplay waiting for user interaction.");
-            });
-        });
-    </script>
-
+      if (code.length === 6) {
+        // Try to jump straight into the app
+        setTimeout(function () { location.href = openUrl; }, 300);
+      }
+    })();
+  </script>
 </body>
 </html>
